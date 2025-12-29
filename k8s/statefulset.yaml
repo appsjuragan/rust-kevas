@@ -1,0 +1,23 @@
+
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: raft
+spec:
+  replicas: 8
+  selector:
+    matchLabels: { app: raft }
+  serviceName: raft-headless
+  template:
+    metadata: { labels: { app: raft } }
+    spec:
+      containers:
+      - name: raft
+        image: kevas-core
+        ports:
+        - containerPort: 8080
+        - containerPort: 50051
+        resources:
+          limits:
+            cpu: "8"
+            memory: "8Gi"

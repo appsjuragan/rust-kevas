@@ -1,0 +1,13 @@
+# Rust
+/target
+**/*.rs.bk
+
+
+# Windows
+*.pdb
+
+# Project Specific
+wal.log
+body.json
+build.err
+core.*
