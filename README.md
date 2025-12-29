@@ -22,11 +22,11 @@
 
 ```mermaid
 graph TD
-    Client[Client] -->|REST (11223)| API[API Layer]
+    Client[Client] -->|"REST (11223)"| API[API Layer]
     API -->|Read| Store[In-Memory Store]
     API -->|Write| Batch[Batch Accumulator]
-    Batch -->|Batch Flush| Raft[Raft Node]
-    Raft -->|Replicate| Peers[Peer Nodes (gRPC 11224)]
+    Batch -->|"Batch Flush"| Raft[Raft Node]
+    Raft -->|Replicate| Peers["Peer Nodes (gRPC 11224)"]
     Raft -->|Persist| WAL[Write-Ahead Log]
     Raft -->|Apply| Store
 ```
